@@ -1,0 +1,6 @@
+{
+  "name": "Below the Rings",
+  "description": "An atmospheric Saturn survival story game about descending through crushing hydrogen storms with no solid surface—and escaping to Enceladus or Titan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

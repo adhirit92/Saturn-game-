@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #0b0d12;
+  --color-obsidian-soft: #12151e;
+  --color-saturn-gold: #e0a94f;
+  --color-saturn-ivory: #f3ead8;
+  --color-saturn-muted: #b6ab96;
+  --color-enceladus: #9fd9ec;
+  --color-titan: #e08d45;
+  --color-danger: #e26d5a;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #0b0d12;
+    color: #f3ead8;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #e0a94f;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes subtleFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentleDrift {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-panel-enter {
+  animation: subtleFadeIn 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-gentle-drift {
+  animation: gentleDrift 7s ease-in-out infinite;
+}
+
+/* Custom thin dark scrollbar inside narrative panels */
+.story-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.story-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.story-scroll::-webkit-scrollbar-thumb {
+  background: rgba(243, 234, 216, 0.18);
+  border-radius: 3px;
+}
+.story-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(243, 234, 216, 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-panel-enter,
+  .animate-gentle-drift {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
